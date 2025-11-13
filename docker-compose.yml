@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: nest_boilerplate_postgres
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    networks:
+      - universal-backend-network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: universal_backend_api
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    networks:
+      - universal-backend-network
+    command: npm run start:dev
+
+volumes:
+  postgres_data:
+
+networks:
+  universal-backend-network:
+    driver: bridge

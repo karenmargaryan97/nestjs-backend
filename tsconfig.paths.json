@@ -4,7 +4,8 @@
     "paths": {
       "@domains/*": ["src/domains/*"],
       "@modules/*": ["src/modules/*"],
-      "@common/*": ["src/common/*"]
+      "@common/*": ["src/common/*"],
+      "@database/*": ["src/database/*"]
     }
   }
 }

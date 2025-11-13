@@ -2,7 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from '@modules/app-module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ConfigService } from '@modules/config/config-service';
-import { Logger } from 'nestjs-pino';
+import { Logger, PinoLogger } from 'nestjs-pino';
 import { ExceptionFilter } from '@common/exceptions/exception-filter';
 import { ValidationPipe } from '@common/pipes/validation-pipe';
 
@@ -37,5 +37,8 @@ void (async () => {
   );
 
   const config = app.get(ConfigService);
+  const logger = app.get(PinoLogger);
   await app.listen(config.port ?? 3000);
+
+  logger.info(`Server is running on port ${config.port}`);
 })();

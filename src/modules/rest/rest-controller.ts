@@ -11,7 +11,7 @@ export class RestController {
 
     return {
       environment: someEnv,
-      port: this.configService.typeOrmConfig,
+      port: this.configService.port,
       message: 'This is mock data',
       data: [1, 2, 3, 4, 5],
     };

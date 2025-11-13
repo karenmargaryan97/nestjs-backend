@@ -1,3 +1,5 @@
+import { DatabaseType } from 'typeorm/driver/types/DatabaseType';
+
 export const enum Environment {
   Development = 'development',
   Production = 'production',
@@ -12,10 +14,11 @@ export const enum DbType {
 }
 
 export interface TypeormConfig {
-  type: DbType;
+  type: DatabaseType;
   host: string;
   port: number;
   username: string;
   password: string;
   database: string;
+  migrations?: string;
 }
