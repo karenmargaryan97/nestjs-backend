@@ -4,6 +4,7 @@ import { RestModule } from '@modules/rest/rest-module';
 import { HealthModule } from '@modules/health/health-module';
 import { LoggerModule } from '@modules/logger/logger-module';
 import { DatabaseModule } from '@modules/database/database-module';
+import { UserModule } from './user/user-module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { DatabaseModule } from '@modules/database/database-module';
     HealthModule,
     LoggerModule,
     DatabaseModule,
+    UserModule,
   ],
 })
 export class AppModule {}

@@ -1,8 +1,9 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { TypeOrmModule, type TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { ConfigService } from '../config/config-service';
 import { UserEntity } from '@database/entities';
 
+@Global()
 @Module({
   imports: [
     TypeOrmModule.forRootAsync({

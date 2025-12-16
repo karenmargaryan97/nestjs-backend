@@ -37,7 +37,7 @@ void (async () => {
   );
 
   const config = app.get(ConfigService);
-  const logger = app.get(PinoLogger);
+  const logger = await app.resolve(PinoLogger);
   await app.listen(config.port ?? 3000);
 
   logger.info(`Server is running on port ${config.port}`);
